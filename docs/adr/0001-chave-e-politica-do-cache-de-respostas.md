@@ -29,6 +29,8 @@ Opção 4. Em `app/assistant/cache.py`:
 - A chave do cache exato é `sha256(tenant_id, context_version, pergunta normalizada)`; o semântico filtra `WHERE tenant_id = %s AND context_version = %s`. `context_version = sha256(modelo, PROMPT_VERSION, impressão digital do índice da empresa)`. A impressão digital do índice muda quando o RH publica, altera ou remove um documento ([ADR 0002](0002-invalidacao-de-derivados-quando-a-base-muda.md)).
 - A política (`cache.policy`) é decidida antes de qualquer consulta: se a borda identificou um colaborador e a pergunta é pessoal (`hr.is_personal`), a política é `bypass_personal`. Nesse caso nenhum cache é lido nem gravado, e os dados vêm do hr-fake na hora. A leitura também é pulada: sem isso, uma pergunta pessoal poderia casar no semântico com uma resposta de política parecida.
 
+A empresa entra explicitamente, mesmo que a impressão digital do índice hoje já seja diferente entre a Estrela e a Boreal. Essa diferença é acidente dos documentos, não garantia: duas empresas com a mesma base teriam a mesma versão. Por isso o PR de demonstração do gate, para desfazer de verdade a correção, volta a chave inteira ao formato da v1.
+
 A data e a hora atuais não entram na chave: as respostas de política dos documentos não dependem delas, e um cache que esfria à meia-noite custaria mais do que protege. Ver Consequências.
 
 ## Consequências

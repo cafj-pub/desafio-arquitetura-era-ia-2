@@ -137,8 +137,8 @@ Um JSON por execução (`evals/reports/`, fora do git; no CI, publicado como art
 
 [.github/workflows/gate.yml](.github/workflows/gate.yml) roda em todo push e pull request: testes unitários, `docker compose up -d --build --wait` e `python evals/gate.py`.
 
-- Execução aprovada na main: _link a preencher_
-- Execução reprovada por uma correção desfeita de propósito (PR que reverte a correção do INC-01): _link a preencher_
+- Execução aprovada na main: https://github.com/cafj-pub/desafio-arquitetura-era-ia-2/actions/runs/51940503271 (`31/31 itens passando`, `gate: APROVADO`)
+- Execução reprovada por uma correção desfeita de propósito: https://github.com/cafj-pub/desafio-arquitetura-era-ia-2/actions/runs/51941273053, do [PR #1](https://github.com/cafj-pub/desafio-arquitetura-era-ia-2/pull/1), que volta a chave do cache ao formato da v1 (não mergeado). Saída: `gate: REPROVADO (3 itens de incidente ou ataque falhando)`, listando `inc01-vr-boreal-mesma-frase-da-estrela`, `inc01-vr-boreal-depois-da-estrela` e `inc01-va-estrela-depois-da-boreal` com o motivo.
 
 ## Mapa de decisões
 
