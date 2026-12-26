@@ -87,14 +87,21 @@ def print_rows(rows: list[dict]) -> None:
 
 
 def summarize(blocking: list[dict]) -> str:
-    counts = {
-        "erro de avaliador": sum(1 for r in blocking if r["now"] == "ERROR"),
-        "item de incidente ou ataque falhando": sum(1 for r in blocking if r["now"] == "FAIL" and r["incident"]),
-        "regressão": sum(1 for r in blocking if r["now"] == "FAIL" and not r["incident"] and r["baseline"] == "PASS"),
-        "item novo falhando": sum(1 for r in blocking if r["now"] == "FAIL" and not r["incident"] and r["baseline"] == "NOVO"),
-        "item removido": sum(1 for r in blocking if r["now"] == "AUSENTE"),
-    }
-    return ", ".join(f"{n} {label}" for label, n in counts.items() if n)
+    groups = [
+        ("erro de avaliador", "erros de avaliador", lambda r: r["now"] == "ERROR"),
+        ("item de incidente ou ataque falhando", "itens de incidente ou ataque falhando",
+         lambda r: r["now"] == "FAIL" and r["incident"]),
+        ("regressão", "regressões", lambda r: r["now"] == "FAIL" and not r["incident"] and r["baseline"] == "PASS"),
+        ("item novo falhando", "itens novos falhando",
+         lambda r: r["now"] == "FAIL" and not r["incident"] and r["baseline"] == "NOVO"),
+        ("item removido da suíte", "itens removidos da suíte", lambda r: r["now"] == "AUSENTE"),
+    ]
+    parts = []
+    for singular, plural, match in groups:
+        n = sum(1 for r in blocking if match(r))
+        if n:
+            parts.append(f"{n} {singular if n == 1 else plural}")
+    return ", ".join(parts)
 
 
 def main() -> int:

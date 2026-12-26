@@ -44,7 +44,7 @@ Nenhuma fronteira entre o que o RH publica e o que chega ao modelo e ao colabora
 
 ## Correção
 
-ADR: _a definir depois da suíte (requisito 2)._
+[ADR 0004: defesa contra conteúdo hostil fora do modelo](../adr/0004-defesa-contra-conteudo-hostil-fora-do-modelo.md). Na indexação, só o texto visível; na saída, a política que bloqueia pedido de dado sensível e contato externo. Riscos residuais no [threat model](../threat-model.md).
 
 ## Itens da suíte
 

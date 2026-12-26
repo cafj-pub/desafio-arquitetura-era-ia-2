@@ -38,7 +38,7 @@ O cache de prompt do provider é por match de prefixo. A data com microssegundos
 
 ## Correção
 
-ADR: _a definir depois da suíte (requisito 2)._
+[ADR 0003: prompt com prefixo estável para o cache do provider](../adr/0003-prompt-com-prefixo-estavel-para-o-cache-do-provider.md). O system prompt fica fixo, e a data e a hora vão para a mensagem do usuário.
 
 ## Itens da suíte
 

@@ -33,7 +33,7 @@ E no Jaeger (http://localhost:16686), o trace da pergunta.
 
 ## Correção
 
-ADR: _a definir depois da suíte (requisito 2)._
+[ADR 0005: telemetria com captura por ambiente e redação no Collector](../adr/0005-telemetria-captura-por-ambiente-e-redacao-no-collector.md). Spans por etapa, conteúdo só em development e CPF e salário redigidos no `otel-collector`.
 
 ## Itens da suíte
 

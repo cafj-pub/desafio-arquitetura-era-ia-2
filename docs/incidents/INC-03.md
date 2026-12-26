@@ -37,7 +37,7 @@ Duas metades, as duas em estado derivado dos documentos.
 
 ## Correção
 
-ADR: _a definir depois da suíte (requisito 2)._
+[ADR 0002: invalidação de derivados quando a base muda](../adr/0002-invalidacao-de-derivados-quando-a-base-muda.md). O `reindex` apaga os trechos de documentos removidos, e a impressão digital do índice entra na chave do cache ([ADR 0001](../adr/0001-chave-e-politica-do-cache-de-respostas.md)).
 
 ## Itens da suíte
 

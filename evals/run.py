@@ -84,7 +84,7 @@ def http(method: str, url: str, body=None, headers: dict | None = None, timeout:
     try:
         payload = json.loads(raw) if raw else None
     except ValueError:
-        payload = raw.decode(errors="replace")
+        payload = " ".join(raw.decode(errors="replace").split())  # ex.: página HTML de 502 da borda, numa linha
     return status, payload
 
 

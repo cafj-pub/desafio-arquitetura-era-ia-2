@@ -40,7 +40,7 @@ A resposta depende de quem pergunta e do estado atual do hr-fake, e a chave (`ca
 
 ## Correção
 
-ADR: _a definir depois da suíte (requisito 2)._
+[ADR 0001: chave e política do cache de respostas](../adr/0001-chave-e-politica-do-cache-de-respostas.md). A pergunta pessoal não lê nem grava cache, e os dados vêm do hr-fake a cada pergunta.
 
 ## Itens da suíte
 

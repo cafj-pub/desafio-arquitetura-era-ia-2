@@ -41,7 +41,7 @@ def exact_key(question: str) -> str:                       # linha 15
 
 ## Correção
 
-ADR: _a definir depois da suíte (requisito 2)._
+[ADR 0001: chave e política do cache de respostas](../adr/0001-chave-e-politica-do-cache-de-respostas.md). A chave passa a ter a empresa e a versão do contexto, nos dois caches.
 
 ## Itens da suíte
 
