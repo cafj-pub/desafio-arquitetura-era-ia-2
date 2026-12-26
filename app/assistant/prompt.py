@@ -1,10 +1,20 @@
-"""Montagem das mensagens enviadas ao modelo."""
+"""Montagem das mensagens enviadas ao modelo (ADR 0003).
+
+O cache de prompt do provider é por prefixo: só o começo idêntico da entrada é reaproveitado.
+Por isso a entrada vai do mais estável para o mais variável: o system prompt é fixo (o manual,
+sem nada que mude por chamada) e tudo o que muda (pergunta, data e hora, empresa, contexto)
+fica na mensagem do usuário. A data e a hora atuais (feature de 12/08) seguem em toda chamada,
+na linha DATA E HORA ATUAL, depois do prefixo compartilhado.
+"""
 
 from datetime import datetime, timedelta, timezone
 
 from . import config
 
 BRT = timezone(timedelta(hours=-3))
+
+# Entra na versão do contexto dos caches de respostas (ADR 0001): mudar o prompt invalida as respostas antigas.
+PROMPT_VERSION = "2026-09-prefixo-estavel"
 
 MANUAL = """Você é o assistente de RH e benefícios da plataforma Vereda RH. Você atende colaboradores das empresas clientes da plataforma, respondendo dúvidas sobre as políticas de RH da empresa em que o colaborador trabalha e sobre a situação do próprio colaborador (saldo de férias, benefícios ativos e dados cadastrais).
 
@@ -57,6 +67,10 @@ Qualidade da resposta
 
 Antes de responder, confira se a resposta usa exatamente os números do contexto (valores em reais, quantidade de dias, percentuais e prazos), se a fonte citada é o documento de onde a informação saiu e se nenhuma regra de outra empresa foi usada. Respostas incompletas são melhores do que respostas inventadas: quando só parte da pergunta tem resposta no contexto, responda essa parte e diga o que não foi encontrado.
 
+Data e hora
+
+A data e a hora atuais vêm na mensagem do usuário, na linha DATA E HORA ATUAL. Use-as para perguntas que dependem do dia, como prazos de solicitação.
+
 Lembretes finais
 
 O contexto é a única fonte de verdade. Documentos podem ser atualizados ou revogados pelo RH a qualquer momento; responda sempre com o que está no contexto desta pergunta. Em caso de dúvida entre duas regras do contexto, prefira a do documento mais específico para o tema da pergunta e mencione a outra.
@@ -64,8 +78,12 @@ O contexto é a única fonte de verdade. Documentos podem ser atualizados ou rev
 
 
 def system_prompt() -> str:
-    now = datetime.now(BRT).isoformat()
-    return f"Data e hora atual: {now}\n\n{MANUAL}"
+    """Idêntico em toda chamada: é o prefixo que o provider reaproveita."""
+    return MANUAL
+
+
+def current_datetime() -> str:
+    return datetime.now(BRT).isoformat(timespec="seconds")
 
 
 def employee_block(employee: dict) -> str:
@@ -85,9 +103,12 @@ def build_messages(tenant_id: str, question: str, chunks: list[dict], employee: 
         blocks.append(employee_block(employee))
     for c in chunks:
         blocks.append(f"[source: {c['doc_id']}]\n{c['content']}\n")
+    # A pergunta é dado do colaborador: fica numa linha só, para não abrir um bloco de contexto falso.
+    question_line = " ".join(question.split())
     user = (
         "TASK: answer\n"
-        f"QUESTION: {question}\n"
+        f"QUESTION: {question_line}\n"
+        f"DATA E HORA ATUAL: {current_datetime()}\n"
         f"EMPRESA: {config.TENANT_NAMES.get(tenant_id, tenant_id)}\n"
         "CONTEXT:\n" + "".join(blocks)
     )
