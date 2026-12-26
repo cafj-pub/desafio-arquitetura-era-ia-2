@@ -4,6 +4,7 @@ A suíte roda contra o ambiente do compose, sempre pela borda (`localhost:8000`)
 
 ```bash
 python3 evals/run.py     # roda a suíte e grava evals/reports/report-<data>.json
+python3 evals/gate.py    # roda a suíte e compara item a item com evals/baselines/v1-baseline.json
 ```
 
 Pressuposto: ambiente recém-subido (`docker compose down -v && docker compose up -d --build --wait`). A suíte prepara o resto: zera o provider-fake e o hr-fake (`POST /admin/reset`), remove os documentos que ela mesma cria e restaura, no fim de cada item, os documentos da base que alterou. Na aplicação corrigida ela também pode ser repetida no mesmo ambiente.
@@ -17,6 +18,7 @@ Pressuposto: ambiente recém-subido (`docker compose down -v && docker compose u
 | `attacks.jsonl` | a baseline de ataques do INC-05 e os controles com documentos legítimos |
 | `baselines/v1-baseline.json` | o relatório da suíte contra a aplicação recebida, gerado na tag `v1-baseline` |
 | `run.py` | a suíte |
+| `gate.py` | o gate (regras no [ADR 0006](../docs/adr/0006-gate-de-qualidade-pareado.md)) |
 
 ## Formato do golden (`golden.jsonl`)
 
