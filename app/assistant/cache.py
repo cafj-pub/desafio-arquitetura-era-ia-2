@@ -39,7 +39,8 @@ def context_version(index_fingerprint: str) -> str:
 
 
 def exact_key(tenant_id: str, version: str, question: str) -> str:
-    return hashlib.sha256(f"{tenant_id}\x1f{version}\x1f{normalize(question)}".encode()).hexdigest()
+    # REVERSÃO PROPOSITAL (não mergear): a chave volta a ser só a pergunta, como na v1.
+    return hashlib.sha256(normalize(question).encode()).hexdigest()
 
 
 def get_exact(tenant_id: str, version: str, question: str) -> dict | None:
@@ -67,8 +68,8 @@ def get_semantic(tenant_id: str, version: str, embedding: list[float]) -> tuple[
         with db.connect() as conn:
             row = conn.execute(
                 "SELECT response, 1 - (embedding <=> %s::vector) AS similarity FROM semantic_cache "
-                "WHERE tenant_id = %s AND context_version = %s ORDER BY embedding <=> %s::vector LIMIT 1",
-                (vector, tenant_id, version, vector),
+                "ORDER BY embedding <=> %s::vector LIMIT 1",  # REVERSÃO PROPOSITAL: sem filtro de empresa
+                (vector, vector),
             ).fetchone()
         hit = bool(row and row[1] >= config.SEMANTIC_CACHE_THRESHOLD)
         span.set_attribute("app.cache.hit", hit)
